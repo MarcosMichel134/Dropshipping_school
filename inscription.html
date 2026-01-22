@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réservation - Dropshipping School</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .inscription-container {
+            max-width: 800px;
+            margin: 80px auto;
+            padding: 40px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .inscription-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .inscription-header h1 {
+            color: #2d6ae3;
+            margin-bottom: 15px;
+        }
+        
+        .inscription-header p {
+            color: #666;
+            font-size: 18px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #2d6ae3;
+            outline: none;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .summary-box {
+            background-color: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            font-size: 22px;
+            font-weight: 700;
+            color: #2d6ae3;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #2d6ae3;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .whatsapp-info {
+            background-color: rgba(37, 211, 102, 0.1);
+            border: 1px solid #25d366;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .whatsapp-info i {
+            color: #25d366;
+            font-size: 24px;
+        }
+        
+        .whatsapp-info p {
+            margin: 0;
+            color: #333;
+        }
+        
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25d366 0%, #128C7E 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            width: 100%;
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+        }
+        
+       @media (max-width: 768px) {
+    .inscription-container {
+        margin: 40px 20px;
+        padding: 25px 20px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    
+    .whatsapp-info {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+    }
+    
+    .btn-whatsapp {
+        padding: 15px;
+        font-size: 18px;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .summary-box {
+        padding: 20px 15px;
+    }
+    
+    .summary-item, .summary-total {
+        font-size: 14px;
+    }
+    
+    .summary-total {
+        font-size: 18px;
+    }
+    
+    .navbar {
+        padding: 10px 0;
+    }
+    
+    .nav-container {
+        padding: 0 15px;
+    }
+    
+    .back-link {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 576px) {
+    .inscription-container {
+        margin: 30px 15px;
+        padding: 20px 15px;
+    }
+    
+    .inscription-header h1 {
+        font-size: 24px;
+    }
+    
+    .inscription-header p {
+        font-size: 16px;
+    }
+    
+    .form-group label {
+        font-size: 14px;
+    }
+    
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        padding: 12px;
+        font-size: 14px;
+    }
+    
+    .btn-whatsapp {
+        font-size: 16px;
+        padding: 12px;
+    }
+    
+    .summary-box h3 {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 400px) {
+    .inscription-container {
+        margin: 20px 10px;
+        padding: 15px 10px;
+    }
+    
+    .inscription-header h1 {
+        font-size: 22px;
+    }
+    
+    .inscription-header p {
+        font-size: 15px;
+    }
+    
+    .places-left {
+        font-size: 14px;
+        padding: 10px;
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .summary-total {
+        font-size: 16px;
+    }
+}
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1><i class="fas fa-graduation-cap"></i> DROPSHIPPING_SCHOOL</h1>
+            </div>
+            <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Retour à la page d'accueil</a>
+        </div>
+    </nav>
+    
+    <div class="inscription-container">
+        <div class="inscription-header">
+            <h1><i class="fas fa-user-plus"></i> Formulaire de réservation</h1>
+            <p>Remplissez ce formulaire pour réserver votre place dans notre formation Dropshipping School</p>
+            <div class="places-left" style="max-width: 400px; margin: 20px auto;">
+                <i class="fas fa-exclamation-circle"></i>
+                <span>Il ne reste que <strong>10 places</strong> disponibles !</span>
+            </div>
+        </div>
+        
+        <div class="whatsapp-info">
+            <i class="fab fa-whatsapp"></i>
+            <p><strong>Important :</strong> Après avoir rempli ce formulaire, vous serez redirigé vers WhatsApp pour finaliser votre réservation et poser vos questions.</p>
+        </div>
+        
+        <form id="reservationForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstName">Prénom *</label>
+                    <input type="text" id="firstName" name="firstName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="lastName">Nom *</label>
+                    <input type="text" id="lastName" name="lastName" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Adresse email *</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="phone">Numéro de téléphone *</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="Ex: 01 23 45 67 89">
+                </div>
+                
+                <div class="form-group">
+                    <label for="city">Ville *</label>
+                    <input type="text" id="city" name="city" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="experience">Votre expérience en e-commerce *</label>
+                <select id="experience" name="experience" required>
+                    <option value="">Sélectionnez votre niveau</option>
+                    <option value="debutant">Débutant complet</option>
+                    <option value="intermediaire">Quelques connaissances</option>
+                    <option value="avance">J'ai déjà une boutique en ligne</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="objectives">Quels sont vos objectifs avec cette formation ?</label>
+                <textarea id="objectives" name="objectives" rows="3" placeholder="Ex: Créer ma première boutique, augmenter mes revenus, apprendre le marketing digital..."></textarea>
+            </div>
+            
+            <div class="summary-box">
+                <h3 style="margin-bottom: 20px;">Récapitulatif de votre réservation</h3>
+                
+                <div class="summary-item">
+                    <span>Formation Dropshipping School</span>
+                    <span>15.000 FCFA</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span>Suivi personnalisé 3 mois</span>
+                    <span>Inclus</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span>Accès communauté privée</span>
+                    <span>Inclus</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span>Ressources exclusives</span>
+                    <span>Inclus</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span>Mode de paiement</span>
+                    <span>À convenir</span>
+                </div>
+                
+                <div class="summary-total">
+                    <span>Investissement total</span>
+                    <span>15.000 FCFA</span>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <button type="submit" class="btn-whatsapp" id="whatsappBtn">
+                    <i class="fab fa-whatsapp"></i> Finaliser ma réservation
+                </button>
+            </div>
+            
+            <p style="text-align: center; color: #666; margin-top: 20px; font-size: 14px;">
+                <i class="fas fa-info-circle"></i> Vous ne serez pas débité(e) immédiatement. Nous discuterons des modalités de paiement sur WhatsApp.
+            </p>
+        </form>
+        
+        <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Retour à la page d'accueil</a>
+    </div>
+    
+    <script>
+        document.getElementById('reservationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Récupération des données du formulaire
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const city = document.getElementById('city').value;
+            const experience = document.getElementById('experience').value;
+            const objectives = document.getElementById('objectives').value;
+            
+            // Traduction du niveau d'expérience
+            let experienceText = '';
+            switch(experience) {
+                case 'debutant':
+                    experienceText = 'Débutant complet';
+                    break;
+                case 'intermediaire':
+                    experienceText = 'Quelques connaissances';
+                    break;
+                case 'avance':
+                    experienceText = 'J\'ai déjà une boutique en ligne';
+                    break;
+                default:
+                    experienceText = 'Non spécifié';
+            }
+            
+            // Création du message WhatsApp
+            const message = `Bonjour Dropshipping School !
+
+Je souhaite réserver ma place pour la formation.
+
+*Mes informations :*
+- Nom complet : ${firstName} ${lastName}
+- Email : ${email}
+- Téléphone : ${phone}
+- Ville : ${city}
+- Expérience en e-commerce : ${experienceText}
+- Objectifs : ${objectives || 'Non spécifié'}
+
+Je confirme mon intérêt pour la formation à 15.000 FCFA et je souhaite connaître les prochaines étapes pour finaliser mon inscription.
+
+Cordialement,
+${firstName} ${lastName}`;
+            
+            // Encodage du message pour l'URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Numéro de téléphone (à remplacer par le vrai numéro)
+            const whatsappNumber = "2290153007134"; // Numéro depuis l'image
+            
+            // Création du lien WhatsApp
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            
+            // Redirection vers WhatsApp
+            window.open(whatsappURL, '_blank');
+            
+            // Message de confirmation
+            alert(`Merci ${firstName} !\n\nVous allez être redirigé vers WhatsApp pour finaliser votre réservation.\n\nSi la redirection ne fonctionne pas, assurez-vous d'avoir WhatsApp installé sur votre appareil.`);
+        });
+        
+        // Validation en temps réel du numéro de téléphone
+        document.getElementById('phone').addEventListener('input', function(e) {
+            let phoneValue = e.target.value.replace(/\D/g, '');
+            
+            // Formatage du numéro
+            if (phoneValue.length > 0) {
+                let formattedPhone = '';
+                
+                // Format français
+                if (phoneValue.length <= 2) {
+                    formattedPhone = phoneValue;
+                } else if (phoneValue.length <= 4) {
+                    formattedPhone = phoneValue.substring(0, 2) + ' ' + phoneValue.substring(2);
+                } else if (phoneValue.length <= 6) {
+                    formattedPhone = phoneValue.substring(0, 2) + ' ' + phoneValue.substring(2, 4) + ' ' + phoneValue.substring(4);
+                } else if (phoneValue.length <= 8) {
+                    formattedPhone = phoneValue.substring(0, 2) + ' ' + phoneValue.substring(2, 4) + ' ' + phoneValue.substring(4, 6) + ' ' + phoneValue.substring(6);
+                } else {
+                    formattedPhone = phoneValue.substring(0, 2) + ' ' + phoneValue.substring(2, 4) + ' ' + phoneValue.substring(4, 6) + ' ' + phoneValue.substring(6, 8) + ' ' + phoneValue.substring(8, 10);
+                }
+                
+                e.target.value = formattedPhone;
+            }
+        });
+        
+        // Pré-remplir le formulaire pour le test (à supprimer en production)
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cette partie est uniquement pour faciliter les tests
+            // Elle pré-remplit le formulaire avec des données d'exemple
+            // À supprimer en production
+            
+            // Décommenter les lignes ci-dessous pour activer le pré-remplissage
+            /*
+            document.getElementById('firstName').value = 'Jean';
+            document.getElementById('lastName').value = 'Dupont';
+            document.getElementById('email').value = 'jean.dupont@example.com';
+            document.getElementById('phone').value = '01 23 45 67 89';
+            document.getElementById('city').value = 'Paris';
+            document.getElementById('experience').value = 'debutant';
+            document.getElementById('objectives').value = 'Créer ma première boutique en ligne et générer un revenu complémentaire.';
+            */
+        });
+    </script>
+</body>
+</html>
